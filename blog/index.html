@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-page="blog">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AToM: blog</title>
+<meta name="description" content="The AToM blog.">
+<meta property="og:title" content="AToM: blog">
+<meta property="og:image" content="https://atom-llm.github.io/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to the text</a>
+<header class="bar blue">
+  <a class="logo" href="../" aria-label="AToM, home"><svg viewBox="-4 -112 475.76 192" fill="none" stroke-width="26" aria-hidden="true"><g transform="translate(50,0)"><path class="k" d="M37,0A37,37 0 1 1 -37,0A37,37 0 1 1 37,0M37,-50V50"/></g><g transform="translate(150,0)"><path class="k" d="M0,-88V50M-32,-37H34"/></g><g transform="translate(260.88,0) scale(.64)" stroke-width="31"><circle class="n" r="31"/><path class="k" d="M9.92,-75.35A76,76 0 0 1 31.52,69.16"/><path class="k" d="M12.54,74.96A76,76 0 0 1 -73.24,20.31"/><path class="s1" d="M-76,.66A76,76 0 0 1 -53.27,-54.21"/><path class="s2" d="M-37.42,-66.15A76,76 0 0 1 -9.92,-75.35"/></g><g transform="translate(350.76,0)"><path class="k" d="M0,50V-50M0,-11A26,26 0 0 1 52,-11V50M52,-11A26,26 0 0 1 104,-11V50"/></g></svg></a>
+  <div class="scale" role="group" aria-label="Compression of this page"><span class="nm">Compression</span><button type="button" aria-pressed="true">1×</button><input id="c" type="range" min="0" max="1" step="any" value="0" aria-label="Compression"><button type="button" aria-pressed="false">max</button><output aria-live="polite"></output></div>
+  <nav aria-label="Site"><a href="./" aria-current="page">Blog</a><a href="../#models">Models</a><a href="../papers/">Papers</a><a href="../#team">Team</a><a href="../#news">News</a><a href="../#join">Join</a></nav>
+</header>
+
+<main id="top" class="blog">
+<h1>Blog</h1>
+<a class="entry blue" href="refmem/">
+  <canvas class="field" data-word="RefMem" aria-hidden="true"></canvas>
+  <div class="stage"></div>
+  <div class="say">
+    <h2>RefMem: a memory that keeps changing its mind</h2>
+    <p class="date"><time datetime="2026-12-07">7 December 2026</time></p>
+    <div class="t lead">
+      <p class="v w">RefMem judges its memories again in light of newer text, and drops those no longer useful. Training fits 3× the context, with accuracy on par with full memory.</p>
+      <p class="v i">Judge the past by what came after</p>
+    </div>
+  </div>
+</a>
+</main>
+
+<footer class="blue"><div>
+  <div class="lo"><img src="../assets/erc_logo_white.png" alt="European Research Council" width="84"><img src="../assets/eu_flag.png" alt="European Union" width="78"></div>
+  <div>
+    <p>Imperial College London. <a href="https://github.com/atom-llm">GitHub</a>, <a href="https://huggingface.co/atom-llm">Hugging Face</a>, <a href="mailto:eponti@ic.ac.uk">eponti@ic.ac.uk</a></p>
+    <p>Funded by the European Union (ERC, AToM-FM, 101222956).</p>
+  </div>
+</div></footer>
+<script src="../cells.js"></script>
+<script src="../compress.js"></script>
+</body>
+</html>

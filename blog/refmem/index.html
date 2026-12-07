@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-page="blog">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RefMem, a refreshable memory</title>
+<meta name="description" content="RefMem: an LLM memory that checks what it holds again and again. Three times more context in training, at the accuracy of full memory.">
+<meta property="og:title" content="RefMem, a refreshable memory">
+<meta property="og:image" content="https://atom-llm.github.io/assets/preview-refmem.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to the text</a>
+<header class="bar blue">
+  <a class="logo" href="../../" aria-label="AToM, home"><svg viewBox="-4 -112 475.76 192" fill="none" stroke-width="26" aria-hidden="true"><g transform="translate(50,0)"><path class="k" d="M37,0A37,37 0 1 1 -37,0A37,37 0 1 1 37,0M37,-50V50"/></g><g transform="translate(150,0)"><path class="k" d="M0,-88V50M-32,-37H34"/></g><g transform="translate(260.88,0) scale(.64)" stroke-width="31"><circle class="n" r="31"/><path class="k" d="M9.92,-75.35A76,76 0 0 1 31.52,69.16"/><path class="k" d="M12.54,74.96A76,76 0 0 1 -73.24,20.31"/><path class="s1" d="M-76,.66A76,76 0 0 1 -53.27,-54.21"/><path class="s2" d="M-37.42,-66.15A76,76 0 0 1 -9.92,-75.35"/></g><g transform="translate(350.76,0)"><path class="k" d="M0,50V-50M0,-11A26,26 0 0 1 52,-11V50M52,-11A26,26 0 0 1 104,-11V50"/></g></svg></a>
+  <div class="scale" role="group" aria-label="Compression of this page"><span class="nm">Compression</span><button type="button" aria-pressed="true">1×</button><input id="c" type="range" min="0" max="1" step="any" value="0" aria-label="Compression"><button type="button" aria-pressed="false">max</button><output aria-live="polite"></output></div>
+  <nav aria-label="Site"><a href="../" aria-current="page">Blog</a><a href="../../#models">Models</a><a href="../../papers/">Papers</a><a href="../../#team">Team</a><a href="../../#news">News</a><a href="../../#join">Join</a></nav>
+</header>
+
+<main id="top">
+<div class="open blue">
+  <canvas class="field" data-word="RefMem" aria-hidden="true"></canvas>
+  <div class="stage"></div>
+  <div class="say">
+    <h1>Refreshable Memory for long-context training</h1>
+    <p class="date full"><time datetime="2026-12-07">7 December 2026</time></p>
+    <div class="t big">
+      <p class="v w">Even in today’s frontier AI models, some layers remember every token they read, until the device is full. Methods that learn to forget either commit to a decision made soon after reading each token, or check the whole memory again at every step, which costs as much time as it saves. RefMem judges each memory again at regular intervals, in light of the latest information, and keeps only what remains relevant. As a result, in our experiments the same device fits 3× the context in training, with accuracy on par with full memory.</p>
+      <p class="v i">A memory that keeps changing its mind</p>
+    </div>
+    <div class="go full"><a href="https://github.com/atom-llm/atom/blob/main/paper.pdf">Paper</a><a href="https://github.com/atom-llm/atom">Code</a><a href="https://huggingface.co/atom-llm">Models</a></div>
+  </div>
+</div>
+
+<section class="s blue" id="how">
+  <h2>How it works</h2>
+  <div class="body">
+    <div class="t lead">
+      <p class="v w">A memory’s value shows only in hindsight. So RefMem judges the past again in light of newer text: each new token checks the memories exactly one window behind it, two windows, three, and so on, and drops those no longer useful. Every memory is checked just once per window, so the cost is negligible.</p>
+      <p class="v i">Judge the past by the future</p>
+    </div>
+    <div class="full gap">
+      <figure>
+        <div class="fig" id="strip" role="img" aria-label="A row of memory entries. The token being read checks the entries one, two, three windows behind it; some are kept, others released."></div>
+        <div class="ctl"><button id="play" type="button">Pause</button><input id="pos" type="range" aria-label="Token being read"></div>
+        <div class="key"><span><i class="kw"></i>last W tokens</span><span><i></i>kept</span><span><i class="kr"></i>released</span></div>
+        <figcaption class="note">A drawing with a window of W = 6 tokens. In our models W is 512, so a token checks about one in 512 older entries, yet every entry is checked once per window. The policy is learned end-to-end, for each layer and head.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="s blue night" id="memory">
+  <h2>On a real prompt</h2>
+  <div class="body">
+    <div class="t lead">
+      <p class="v w">This is a real prompt of 471,539 tokens, read from left to right. In Qwen3-4B, full memory holds 136 million entries for it across layers and heads. Each tile is one of them, colour-coded by when it was read, and it goes dark when RefMem drops it. By the end 12% are still bright, more of the recent ones and fewer of the old ones.</p>
+      <p class="v i">It forgets what is stale to make room for what is fresh</p>
+    </div>
+    <div class="full gap">
+      <figure><canvas class="real" id="real" role="img" aria-label="Memory entries of a long prompt. Recent entries are mostly held, old ones mostly released."></canvas>
+      <div class="ends"><span>oldest fifth: 7% held</span><span>newest fifth: 21% held</span></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="s blue night" id="rlvr">
+  <h2>The same memory in RLVR</h2>
+  <div class="body">
+    <div class="t lead">
+      <p class="v w">RLVR is reinforcement learning with verifiable rewards. The model reads one long prompt in chunks and carries only its compressed memory from one chunk to the next. Multiple answers are sampled from that memory, each is checked by a rule, and the exact gradient flows back through the entire sequence.</p>
+      <p class="v i">Memory can be compressed during training too</p>
+    </div>
+    <div class="full gap">
+      <canvas id="rlvr-cv" role="img" aria-label="A prompt is read in three chunks. Full memory runs out of the GPU's memory at the third; RefMem carries a few entries on. Sixteen answers start from them, each is marked right or wrong, and the gradient flows back to the start."></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="s blue" id="results">
+  <h2>Results</h2>
+  <div class="body">
+    <div class="t lead">
+      <p class="v w">After RLVR on prompts of up to 160K tokens, RefMem is as accurate as full memory (no significant difference, p&nbsp;=&nbsp;0.2), while one H200 fits a training prompt of 479K tokens, against 163K with full memory.</p>
+      <p class="v i">3× the context, as accurate as full memory</p>
+    </div>
+    <div class="full gap"><canvas id="plot" role="img" aria-label="Accuracy after RLVR against the longest prompt whose training step fits one H200. Full memory: 56.8 percent, 163 thousand tokens. RefMem: 56.0 percent, 479 thousand. DMS: 54.3 percent, 548 thousand. Text compaction: 49.7 percent, 961 thousand or more. Before RLVR: 50.7 percent."></canvas></div>
+    <div class="nums two full">
+      <div><b>6×</b><span>more requests decoded at once, on one GPU (CorpusQA, 93K-token prompts)</span><div><div class="waffle" data-full="9" data-ref="56"></div><span class="unit">one square: one request</span></div></div>
+      <div><b>2.2×</b><span>more tokens per second, average of six benchmarks</span><div><div class="waffle" data-full="37" data-ref="79"></div><span class="unit">one square: 10 tokens per second</span></div></div>
+    </div>
+    <p class="note full">Qwen3-4B-Thinking-2507. Accuracy is the average of MRCR, LongBench v2, CorpusQA, DocMath, FRAMES and LongBench v1 QA, over three seeds. Bars are standard deviations (shown as a band for full memory). Text compaction still fits at 961K, but is 7 points less accurate than full memory.</p>
+  </div>
+</section>
+
+<section class="s" id="paper">
+  <h2>Paper</h2>
+  <div class="body">
+    <div class="t lead">
+      <p class="v w"><a href="https://github.com/atom-llm/atom/blob/main/paper.pdf">Training at Long Context via an Adaptive-Size Refreshable Memory</a>. Farid Adilazuarda, Piotr Nawrot and Edoardo M. Ponti, 2026.</p>
+      <p class="v i"><a href="https://github.com/atom-llm/atom/blob/main/paper.pdf">Paper</a>, <a href="https://github.com/atom-llm/atom">code</a> and <a href="https://huggingface.co/atom-llm">models</a> are open</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="blue"><div>
+  <div class="lo"><img src="../../assets/erc_logo_white.png" alt="European Research Council" width="84"><img src="../../assets/eu_flag.png" alt="European Union" width="78"></div>
+  <div>
+    <p>Imperial College London. <a href="https://github.com/atom-llm">GitHub</a>, <a href="https://huggingface.co/atom-llm">Hugging Face</a>, <a href="mailto:eponti@ic.ac.uk">eponti@ic.ac.uk</a></p>
+    <p>Funded by the European Union (ERC, AToM-FM, 101222956).</p>
+  </div>
+</div></footer>
+<script src="../../cells.js"></script>
+<script src="../../compress.js"></script>
+<script src="refmem.js"></script>
+</body>
+</html>

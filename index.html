@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AToM: Adaptive Tokenization and Memory</title>
+<meta name="description" content="AToM builds language models that choose their own pieces and their own memories.">
+<meta property="og:title" content="AToM: Adaptive Tokenization and Memory">
+<meta property="og:image" content="https://atom-llm.github.io/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to the text</a>
+<header class="bar blue">
+  <a class="logo" href="#top" aria-label="AToM"><svg viewBox="-4 -112 475.76 192" fill="none" stroke-width="26" aria-hidden="true"><g transform="translate(50,0)"><path class="k" d="M37,0A37,37 0 1 1 -37,0A37,37 0 1 1 37,0M37,-50V50"/></g><g transform="translate(150,0)"><path class="k" d="M0,-88V50M-32,-37H34"/></g><g transform="translate(260.88,0) scale(.64)" stroke-width="31"><circle class="n" r="31"/><path class="k" d="M9.92,-75.35A76,76 0 0 1 31.52,69.16"/><path class="k" d="M12.54,74.96A76,76 0 0 1 -73.24,20.31"/><path class="s1" d="M-76,.66A76,76 0 0 1 -53.27,-54.21"/><path class="s2" d="M-37.42,-66.15A76,76 0 0 1 -9.92,-75.35"/></g><g transform="translate(350.76,0)"><path class="k" d="M0,50V-50M0,-11A26,26 0 0 1 52,-11V50M52,-11A26,26 0 0 1 104,-11V50"/></g></svg></a>
+  <div class="scale" role="group" aria-label="Compression of this page"><span class="nm">Compression</span><button type="button" aria-pressed="true">1×</button><input id="c" type="range" min="0" max="1" step="any" value="0" aria-label="Compression"><button type="button" aria-pressed="false">max</button><output aria-live="polite"></output></div>
+  <nav aria-label="Site"><a href="blog/">Blog</a><a href="#models">Models</a><a href="papers/">Papers</a><a href="#team">Team</a><a href="#news">News</a><a href="#join">Join</a></nav>
+</header>
+
+<main id="top">
+<div class="open blue">
+  <canvas class="field" data-word="atom" aria-hidden="true"></canvas>
+  <div class="stage"></div>
+  <div class="say">
+    <h1>Adaptive Tokenization and Memory in Foundation Models</h1>
+    <div class="t big">
+      <p class="v w">Today’s AI models cut the world into units fixed in advance and keep a memory of them that only grows, so each new step costs more compute and energy than the last. We build models that find their own atoms (latent tokenization), then learn what to store (memory compression) and what to access (sparse attention). These models need less compute and memory, and can operate over much longer horizons. Ultimately, we aim for horizons that span a lifetime of experience.</p>
+      <p class="v i">Models that find their own atoms</p>
+    </div>
+  </div>
+</div>
+
+<section class="s blue night" id="refmem">
+  <div class="hd"><h2>RefMem <span class="tag">new</span></h2>
+    <div class="t lead">
+      <p class="v w">RefMem judges each memory again in light of new information, and drops what is no longer relevant. This takes place during training, not only during generation.</p>
+      <p class="v i"><a href="blog/refmem/">A memory that keeps changing its mind</a></p>
+    </div></div>
+  <div class="body">
+    <canvas id="v-race" role="img" aria-label="On the same GPU, one training step fits 163K tokens with full memory and 479K with RefMem"></canvas>
+    <div class="row full">
+      <p><b>3×</b> more context in one training step</p><p><b>56.0%</b> accuracy, on par with full memory’s 56.8%</p><p><b>up to 6×</b> more requests at once</p>
+    </div>
+    <div class="go full"><a href="blog/refmem/">How it works</a><a href="https://github.com/atom-llm/atom/blob/main/paper.pdf">Paper</a><a href="https://github.com/atom-llm/atom">Code</a><a href="https://huggingface.co/atom-llm">Models</a></div>
+  </div>
+</section>
+
+<section class="s blue night" id="research">
+  <div class="hd"><h2>What we study</h2><p class="lat" lang="la">corporibus caecis igitur natura gerit res<cite lang="en">Lucretius, <i lang="la">De Rerum Natura</i></cite></p></div>
+  <div class="vis"><canvas id="v-pieces" role="img" aria-label="A photo of a flower falls into pieces: small where there is detail, large where there is little"></canvas><output id="n-pieces" class="cnt" aria-hidden="true"></output>
+    <div class="t cap">
+      <div class="v w"><h3>Latent tokenization</h3><p>The model finds the units in raw data by itself, whatever the data, and builds larger units out of smaller ones. This began with <a href="https://aclanthology.org/2023.acl-long.353/">Dynamic Token Pooling</a> and reached full scale in <a href="https://www.nature.com/articles/s41586-026-11111-4">Bolmo</a>.</p></div>
+      <div class="v i">Find the units</div>
+    </div></div>
+  <div class="vis dark"><canvas id="v-memory" role="img" aria-label="One arc for each entry of a real memory, from when it was read to when it was dropped. The arcs still held reach the point being read, and the few that light up are read at this step. The memory is real data, the reads are illustrative."></canvas>
+    <div class="t cap">
+      <div class="v w"><h3>Adaptive memory and sparse attention</h3><p>The model learns what to store and what to access. Its memory can then last a lifetime, growing more slowly than its experience. See <a href="https://arxiv.org/abs/2506.05345">DMS</a>, <a href="https://arxiv.org/abs/2605.18753">DashAttention</a> and <a href="blog/refmem/">RefMem</a>.</p></div>
+      <div class="v i">Learn what to store and access</div>
+    </div></div>
+  <div class="vis"><canvas id="v-graft" role="img" aria-label="A tree with small grafts; each limb flowers in a different colour"></canvas>
+    <div class="t cap">
+      <div class="v w"><h3>Retrofitting</h3><p>We turn leading open models, such as Llama, Qwen and Olmo, into adaptive ones for a tiny fraction of their training cost. We release the models, code and data mixes.</p></div>
+      <div class="v i">Retrofit open models</div>
+    </div></div>
+  <div class="vis"><canvas id="v-future" role="img" aria-label="Many paths leave one state together and part"></canvas>
+    <div class="t cap">
+      <div class="v w"><h3>Longer thinking and world models</h3><p>A lighter model can spend what it saves on longer and wider reasoning, and on simulating how the world will change, to plan ahead. See <a href="https://arxiv.org/abs/2506.05345">inference-time hyper-scaling</a> and <a href="https://arxiv.org/abs/2602.06130">self-improving world models</a>.</p></div>
+      <div class="v i">Spend the savings on thinking and modelling the world</div>
+    </div></div>
+</section>
+
+<section class="s" id="models">
+  <h2>Models</h2>
+  <div class="body">
+    <div class="t"><p class="v i"><a href="https://huggingface.co/atom-llm">RefMem</a>, <a href="https://huggingface.co/collections/allenai/bolmo">Bolmo</a>, <a href="https://huggingface.co/nvidia/Qwen3-8B-DMS-8x">DMS</a>: all open</p></div>
+    <div class="models full">
+      <article class="po re"><b class="art" role="img" aria-label="RefMem"><span aria-hidden="true"><i style="--d:0s">R</i><i style="--d:-3.1s">e</i><i style="--d:-5.2s">f</i><i style="--d:-1.4s">M</i><i style="--d:-6.4s">e</i><i style="--d:-4.1s">m</i></span></b>
+        <div class="low">
+        <p>Qwen3-4B-Thinking with a memory that it judges again as it reads</p>
+        <div class="foot"><span><a href="https://huggingface.co/atom-llm">models</a>, <a href="https://github.com/atom-llm/atom">code</a></span><svg class="mine" viewBox="-4 -112 475.76 192" fill="none" stroke-width="26" aria-hidden="true"><g transform="translate(50,0)"><path class="k" d="M37,0A37,37 0 1 1 -37,0A37,37 0 1 1 37,0M37,-50V50"/></g><g transform="translate(150,0)"><path class="k" d="M0,-88V50M-32,-37H34"/></g><g transform="translate(260.88,0) scale(.64)" stroke-width="31"><circle class="n" r="31"/><path class="k" d="M9.92,-75.35A76,76 0 0 1 31.52,69.16"/><path class="k" d="M12.54,74.96A76,76 0 0 1 -73.24,20.31"/><path class="s1" d="M-76,.66A76,76 0 0 1 -53.27,-54.21"/><path class="s2" d="M-37.42,-66.15A76,76 0 0 1 -9.92,-75.35"/></g><g transform="translate(350.76,0)"><path class="k" d="M0,50V-50M0,-11A26,26 0 0 1 52,-11V50M52,-11A26,26 0 0 1 104,-11V50"/></g></svg></div></div></article>
+      <article class="po bo"><b class="art" role="img" aria-label="Bolmo"><span aria-hidden="true"><i>B<small>66</small></i><i>o<small>111</small></i><i>l<small>108</small></i><i>m<small>109</small></i><i>o<small>111</small></i></span></b>
+        <div class="low">
+        <p>Olmo, Qwen and Llama reading bytes instead of fixed tokens</p>
+        <div class="foot"><span><a href="https://huggingface.co/collections/allenai/bolmo">models</a>, <a href="https://github.com/allenai/bolmo-core">code</a></span><img src="assets/logos/ai2.svg" alt="with Ai2" width="665" height="211"></div></div></article>
+      <article class="po dm"><b class="art" role="img" aria-label="DMS"><span aria-hidden="true"><i style="--k:7">DMS</i><i style="--k:6">DMS</i><i style="--k:5">DMS</i><i style="--k:4">DMS</i><i style="--k:3">DMS</i><i style="--k:2">DMS</i><i style="--k:1">DMS</i><i style="--k:0">DMS</i></span></b>
+        <div class="low">
+        <p>Qwen3-8B with a memory 8 times smaller</p>
+        <div class="foot"><span><a href="https://huggingface.co/nvidia/Qwen3-8B-DMS-8x">model</a>, <a href="https://github.com/NVIDIA/Model-Optimizer/tree/main/experimental/dms">code</a></span><img src="assets/logos/nvidia.svg" alt="with NVIDIA" width="975" height="180"></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="team">
+  <h2>Team</h2>
+  <div>
+    <div class="t"><p class="v i lead">Edoardo, Piotr, Benjamin, Farid, Monica</p></div>
+    <div class="team full">
+      <div><span class="orb" style="--a:0deg"><img src="assets/edoardo.jpg" alt=""></span><a href="https://ducdauge.github.io/">Edoardo M. Ponti</a><span>leads AToM</span></div>
+      <div><span class="orb" style="--a:70deg"><img src="assets/piotr.jpg" alt=""></span><a href="https://piotrnawrot.github.io/">Piotr Nawrot</a><span>latent tokenization, adaptive memory and sparse attention</span></div>
+      <div><span class="orb" style="--a:-55deg"><img src="assets/benjamin.jpg" alt=""></span><a href="https://bmin.ai/">Benjamin Minixhofer</a><span>latent tokenization and byte-level models</span></div>
+      <div><span class="orb" style="--a:150deg"><img src="assets/farid.jpg" alt=""></span><a href="https://faridlazuarda.github.io/">Farid Adilazuarda</a><span>adaptive memory and multicultural world modelling</span></div>
+      <div><span class="orb" style="--a:215deg"><img src="assets/monica.jpg" alt=""></span><a href="https://scholar.google.com/citations?user=EpV7djIAAAAJ&amp;hl=en">Monica Sekoyan</a><span>long-context data mix</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="news">
+  <h2>News</h2>
+  <div class="body">
+    <div class="t"><p class="v i">RefMem is out</p></div>
+    <ul class="full list news">
+      <li><time datetime="2026-12">Dec 2026</time><span>RefMem is out: <a href="https://github.com/atom-llm/atom/blob/main/paper.pdf">paper</a>, <a href="https://github.com/atom-llm/atom">code</a> and <a href="https://huggingface.co/atom-llm">models</a>.</span></li>
+      <li><time datetime="2026-10">Oct 2026</time><span><a href="https://www.nature.com/articles/s41586-026-11111-4">Retrofitting language models to operate over bytes</a> is published in Nature, with <a href="https://huggingface.co/collections/allenai/bolmo">byte-level Qwen3 8B, Olmo 3 7B and Llama 3 8B</a>.</span></li>
+      <li><time datetime="2026-09">Sep 2026</time><span>Two papers at NeurIPS 2026: <a href="https://arxiv.org/abs/2602.06130">world models</a> and <a href="https://arxiv.org/abs/2605.18753">DashAttention</a>.</span></li>
+      <li><time datetime="2026-07">Jul 2026</time><span>Two papers at ICML 2026: <a href="https://openreview.net/forum?id=6kCEyw9god">multi-byte prediction</a> and <a href="https://openreview.net/forum?id=7qpvff2gWI">AdaSplash-2</a>.</span></li>
+      <li><time datetime="2026-02">Feb 2026</time><span><a href="https://huggingface.co/nvidia/Qwen3-8B-DMS-8x">Qwen3 with Dynamic Memory Sparsification</a>, released with NVIDIA.</span></li>
+      <li><time datetime="2026-01">Jan 2026</time><span>NVIDIA Academic Grant on permanent model memories with logarithmic growth.</span></li>
+      <li><time datetime="2025-12">Dec 2025</time><span><a href="https://allenai.org/blog/bolmo">Bolmo</a>, released with Ai2.</span></li>
+      <li><time datetime="2025-11">Nov 2025</time><span>AToM begins, with a €1.5M <a href="https://cordis.europa.eu/project/id/101222956">ERC Starting Grant</a>.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s blue" id="join">
+  <h2>Join</h2>
+  <div class="body">
+    <div class="t">
+      <div class="v w join">
+        <div class="prose">
+          <p class="lead">I am looking for two PhD students, fully funded, at the Department of Computing of Imperial College London.</p>
+          <p><a class="btn" href="https://forms.gle/DboHTrS3F9czBF1c9">Express your interest</a></p>
+        </div>
+      </div>
+      <p class="v i"><a href="https://forms.gle/DboHTrS3F9czBF1c9">Two PhD places</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="blue"><div>
+  <div class="lo"><img src="assets/erc_logo_white.png" alt="European Research Council" width="84"><img src="assets/eu_flag.png" alt="European Union" width="78"></div>
+  <div>
+    <p>Imperial College London. <a href="https://github.com/atom-llm">GitHub</a>, <a href="https://huggingface.co/atom-llm">Hugging Face</a>, <a href="mailto:eponti@ic.ac.uk">eponti@ic.ac.uk</a></p>
+    <p>Funded by the European Union (ERC, AToM-FM, 101222956).</p>
+    <p>Flower: <a href="https://www.flickr.com/photos/vultilion/6056698931/">Vultilion</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, cut into pieces by colour. The picture here has the same licence.</p>
+  </div>
+</div></footer>
+<script src="cells.js"></script>
+<script src="visions.js"></script>
+<script src="compress.js"></script>
+</body>
+</html>
